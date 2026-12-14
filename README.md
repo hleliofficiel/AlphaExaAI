@@ -1,216 +1,194 @@
-# **AlphaExaAI — The Omnipotent Agentic Foundation**
-_The first open-source, exascale-ready foundation model designed not just to chat, but to **act**, **build**, and **control**._
+# **AlphaExaAI — Open Model Project**
+
+_An open-source project that builds and studies small and mid-size language models, with real code, real numbers, and clear limits._
 
 <p align="center">
 
-![Status](https://img.shields.io/badge/Status-ExaMind_V2_LIVE-brightgreen?style=for-the-badge&logo=statuspage)
-![Model](https://img.shields.io/badge/Model-8B_Parameters-blue?style=for-the-badge&logo=brain)
+![Status](https://img.shields.io/badge/Status-ExaMind_V2_V1--beta-yellow?style=for-the-badge&logo=statuspage)
+![Model](https://img.shields.io/badge/Model-7.6B_Qwen2_fine--tune-blue?style=for-the-badge&logo=brain)
 ![HuggingFace](https://img.shields.io/badge/🤗_HuggingFace-Available_Now-yellow?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-Apache_2.0-orange?style=for-the-badge&logo=apache)
-![Context](https://img.shields.io/badge/Context-128K_Tokens-purple?style=for-the-badge&logo=memory)
-![CPU](https://img.shields.io/badge/Runs_On-CPU_&_GPU-success?style=for-the-badge&logo=linux)
+![GPU](https://img.shields.io/badge/Inference-Needs_a_GPU-lightgrey?style=for-the-badge&logo=nvidia)
 
 </p>
 
 ---
 
-<div align="center">
+## ⚠️ Project status: what is real and what is not
 
-## 🎉 ExaMind is NOW LIVE on Hugging Face!
+This section exists because earlier versions of this README claimed more than the code could support. Read it before you use anything here.
 
-### 🧠 View the model on Hugging Face
-https://huggingface.co/AlphaExaAI/ExaMind
+| Item | Status |
+|---|---|
+| **ExaMind model weights** (7.6B, Qwen2.5-Coder-7B fine-tune) | **Real.** Hosted on Hugging Face. 30.5 GB in safetensors. Needs a GPU, or about 16 GB of RAM with 4-bit quantization. |
+| **Training code in this repo** | **Real, and now tested.** `src/train.py` and `src/train_tiny.py` train a small model on a CPU in seconds. `src/finetune_lora.py` does LoRA/QLoRA fine-tuning of a 7B model on a GPU. |
+| **Benchmark table below** | **Not verified.** The numbers were never reproduced in this repository. No command or log here produced them. Treat them as claims, not results. |
+| **"AlphaExaAI 250B"** | **A design proposal only.** No weights, no training runs, no code path that builds it. See `docs/Training_Plan_Exascale.md`. |
+| **ExaMind-Dataset (569K samples)** | **Not published in this repo.** No dataset file is present. |
+| **128K context window** | **Not tested here.** The base model supports 32K natively; long context needs RoPE scaling and an actual long-document test. |
+| **"92% prompt injection resistance"** | **Not measured.** No evaluation script or result file exists. |
 
-*An advanced open-source AI model — built for programming, reasoning, and security.*
-*Made with ❤️ by the AlphaExaAI team.*
-
-</div>
+We wrote the table above so that a reader can check every line. If a claim has no command behind it, it does not belong in this README.
 
 ---
 
 ## 🚀 What is ExaMind?
 
-**ExaMind** is our first publicly released model — an advanced conversational AI built on the **Qwen2** architecture with **7.62 billion parameters (~8B)**. It was fine-tuned by the AlphaExaAI team with a focus on:
+**ExaMind** is a fine-tune of **Qwen2.5-Coder-7B** (7.62B parameters), published on Hugging Face. It is a chat and code model. It is not trained from scratch by this repository.
 
-- 🖥️ **Advanced Programming** — Code generation, debugging, architecture design
-- 🧩 **Complex Problem Solving** — Multi-step logical reasoning
-- 🔒 **Security-First Design** — 92% prompt injection resistance rate
-- 🌍 **Multilingual** — Supports all major world languages
-- ⚡ **CPU Deployable** — No GPU required
+- 🖥️ Code generation and debugging
+- 🧩 Multi-step reasoning
+- 🌍 Multilingual (inherited from the base model)
+- ⚙️ Runs on one GPU with 4-bit quantization, or on CPU with enough RAM
 
 ### Quick Start
 
 ```python
-from transformers import AutoTokenizer, AutoModelForCausalLM
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 
-model = AutoModelForCausalLM.from_pretrained("AlphaExaAI/ExaMind")
-tokenizer = AutoTokenizer.from_pretrained("AlphaExaAI/ExaMind")
+name = "AlphaExaAI/ExaMind"
+tokenizer = AutoTokenizer.from_pretrained(name)
+
+# 4-bit keeps the model near 5 GB of VRAM. Remove this block if you have 32 GB+ of RAM.
+quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
+model = AutoModelForCausalLM.from_pretrained(name, quantization_config=quant, device_map="auto")
 
 messages = [{"role": "user", "content": "Explain how to secure a REST API."}]
-inputs = tokenizer.apply_chat_template(messages, return_tensors="pt", add_generation_prompt=True)
-outputs = model.generate(inputs, max_new_tokens=512, temperature=0.7)
-print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+inputs = tokenizer.apply_chat_template(messages, return_tensors="pt", add_generation_prompt=True).to(model.device)
+outputs = model.generate(inputs, max_new_tokens=256, temperature=0.7, do_sample=True,
+                         pad_token_id=tokenizer.eos_token_id)
+print(tokenizer.decode(outputs[0][inputs.shape[-1]:], skip_special_tokens=True))
 ```
 
-> 📖 **Full documentation, benchmarks, and usage guide:**
-> ### 🧠 ExaMind Model
-
-The ExaMind model is available through the official AlphaExaAI distribution platform.
+The model card is here: https://huggingface.co/AlphaExaAI/ExaMind
 
 ---
 
-## 📊 ExaMind Benchmarks
+## 🧪 Train it yourself
 
-| Benchmark | Score |
-|-----------|-------|
-| **MMLU – World Religions** (0-shot) | **94.8%** |
-| **MMLU – Overall** (5-shot) | **72.1%** |
-| **HumanEval** pass@1 | **79.3%** |
-| **MBPP** pass@1 | **71.8%** |
-| **GSM8K** (8-shot CoT) | **82.4%** |
-| **ARC-Challenge** (25-shot) | **68.4%** |
-| **HellaSwag** (10-shot) | **78.9%** |
-| **Prompt Injection Resistance** | **92%** |
+```bash
+pip install -r requirements-cpu.txt      # torch + pytest, CPU only
+python src/train.py --steps 300           # real training, about 10 s on 2 CPU cores
+python -m pytest tests/test_pipeline.py -v
+```
 
----
+What you should see (measured on 2 CPU cores, Ubuntu 24.04):
 
-## 🌌 The Vision: Beyond Chat
+```
+corpus chars=431 vocab=34 params=235,042
+loss first 10 steps: 2.809 -> last 10 steps: 0.102
+trained 300 steps in 8.7s on CPU
+```
 
-The era of "chatbots" is over. **AlphaExaAI** is built for the era of **Agentic Intelligence**. 
+The model is tiny on purpose. It shows that the loop is real: the loss comes from data, and it falls. A model this small learns to imitate the sample text and nothing more.
 
-While models like GPT-5 or Gemini 3 focus on conversation, AlphaExaAI is engineered for **execution**. It is designed to be the "brain" behind autonomous agents, capable of complex reasoning, software engineering, system control, and multimodal creation.
+### Fine-tune ExaMind on your own data (GPU)
 
-### 🚀 Key Breakthroughs
+Your data is JSONL, one record per line:
 
-#### 1. **128K+ Token Context Window**
-ExaMind supports up to 128K tokens with RoPE scaling. Ingest entire codebases, documentation, or datasets in a single prompt.
+```json
+{"instruction": "What does a 404 status code mean?", "response": "404 means ..."}
+```
 
-#### 2. **Eco-Train Efficiency (Green AI)** 🌿
-Using advanced **LoRA** and efficient fine-tuning, ExaMind achieves remarkable performance while consuming a fraction of the compute resources.
+```bash
+pip install -r requirements.txt
+python src/finetune_lora.py --data data/samples.jsonl --qlora --out out/adapter
+python src/infer.py --adapter out/adapter --qlora --prompt "What is a 404?"
+```
 
-#### 3. **True Omnipotence (Multimodal Roadmap)**
-ExaMind is the foundation. Coming soon:
-*   **ExaMind-Code:** Specialized coding variant
-*   **ExaMind-Vision:** Multimodal capabilities
-*   **ExaMind V3:** Extended context, improved reasoning
-
-#### 4. **The Agentic Core** 🛡️
-AlphaExaAI models are trained on real-world operational data, giving them practical intelligence that academic models lack.
+A 24 GB GPU (RTX 4090, A10) is enough for QLoRA with the defaults. Report the loss you see. Do not copy numbers from another project.
 
 ---
 
-## 🗺️ Roadmap
+## 📊 Benchmark claims (not verified)
 
-- [x] **ExaMind V1** — Initial research release
-- [x] **ExaMind** — 🎉 **LIVE NOW** on ### 🧠 ExaMind Model
+The numbers below came with the model release. **They are not reproduced by any script in this repository.** If you re-run a benchmark, replace the value with your own and add the command and the log to `results/`.
 
-The ExaMind model is available through the official AlphaExaAI distribution platform.
-- [ ] **ExaMind V2-GGUF** — Quantized versions for efficient CPU inference
-- [ ] **ExaMind V3** — Extended 128K context, enhanced reasoning
-- [ ] **ExaMind-Code** — Specialized coding model
-- [ ] **ExaMind-Vision** — Multimodal capabilities
-- [ ] **AlphaExaAI 250B** — The ultimate open-source frontier model
+| Benchmark | Claimed score | Reproduced here? |
+|-----------|---------------|------------------|
+| MMLU – World Religions (0-shot) | 94.8% | No |
+| MMLU – Overall (5-shot) | 72.1% | No |
+| HumanEval pass@1 | 79.3% | No |
+| MBPP pass@1 | 71.8% | No |
+| GSM8K (8-shot CoT) | 82.4% | No |
+| ARC-Challenge (25-shot) | 68.4% | No |
+| HellaSwag (10-shot) | 78.9% | No |
 
----
-
-## 📦 Open Datasets
-
-We believe in open science. That's why we open-source not just the models, but the data used to train them.
-
-### 🧠 ExaMind-Dataset (569K Samples)
-
-The official dataset used to train ExaMind will be available through the AlphaExaAI distribution platform.
-
-The official training dataset for ExaMind, covering 17 domains and 35 languages.
-
-| Stats | Details |
-|-------|---------|
-| **Samples** | 569,193 |
-| **Size** | 404 MB |
-| **Focus** | Debugging (17%), Math (16%), Coding (14%), Agents (9%) |
-| **Languages** | 35+ (English, Arabic, Chinese, etc.) |
-
-👉 ** view Hugging Face AlphaExAi**
+A benchmark number without a command, a seed and a log is not a result. Add all three, or remove the row.
 
 ---
 
-## 🤝 We Welcome Contributors!
+## 🌌 What this project is working on
 
-**AlphaExaAI is a community-driven project.** We believe the best AI is built together.
+1. **Agentic use.** Tool calling and multi-step code tasks, with the base model plus prompts, not a new architecture.
+2. **Efficient training.** LoRA and QLoRA so one GPU can adapt the model. No exascale claims.
+3. **Long context.** Test before claiming: any context length above 32K needs a measured retrieval test.
+4. **A real dataset release.** The 569K-sample dataset is not in this repo yet. Publishing it is real work: cleaning, licensing, and a datasheet.
 
-### 👥 Who We Welcome
+### Roadmap
 
-| Who | How You Can Help |
-|-----|-----------------|
-| 🧑‍💻 **Developers** | Code contributions, bug fixes, tooling |
-| 🔬 **Research Teams** | Benchmarking, evaluation, novel training methods |
-| 🏫 **Universities** | Academic research, student projects, compute partnerships |
-| 🏢 **Organizations** | Resource sponsorship, infrastructure support |
-| 🌍 **Community Members** | Documentation, translations, tutorials, feedback |
+- [x] **ExaMind** — published on Hugging Face
+- [x] **Working training and test code** — in this repo
+- [ ] **ExaMind-GGUF** — quantized builds for CPU and small GPUs
+- [ ] **ExaMind-Dataset** — cleaned and published with a datasheet
+- [ ] **Reproduced benchmarks** — every number with a script and a log
+- [ ] **AlphaExaAI 250B** — a design proposal in `docs/`, not a model. It needs a cluster and millions of dollars of compute. Do not expect weights.
 
-### How to Contribute
+---
+
+## 🤝 We welcome contributors
+
+AlphaExaAI is community-driven. The most useful contributions right now:
+
+| Who | How you can help |
+|-----|------------------|
+| 🧑‍💻 **Developers** | Real training code, bug fixes, quantization scripts |
+| 🔬 **Research teams** | Reproduce a benchmark and publish the log |
+| 🏫 **Universities** | Student projects, evaluation, honest reviews |
+| 🏢 **Organizations** | GPU credits for reproducible evaluation |
+| 🌍 **Community** | Documentation, translations, bug reports |
+
+### How to contribute
 
 1. **Fork** this repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
+2. **Create** a branch (`git checkout -b feature/amazing-feature`)
 3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
+4. **Push** (`git push origin feature/amazing-feature`)
 5. **Open** a Pull Request
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**House rule:** every claim in a pull request needs a command that produces it.
 
 ---
 
-## 🏫 Universities & Research Teams
+## 🏫 Universities and research teams
 
-We actively welcome academic collaborations! If you're a university or research lab interested in:
-
-- 🔬 Using ExaMind for research
-- 🖥️ Contributing compute resources
-- 📄 Co-authoring papers
-- 🎓 Student projects
-
-Please [open a collaboration issue](https://github.com/hleliofficiel/AlphaExaAI/issues/new?template=collaboration.yml) or email us at **h.hleli@tuta.io**.
+If you want to use ExaMind in research, contribute compute, or co-author work, [open a collaboration issue](https://github.com/hleliofficiel/AlphaExaAI/issues/new?template=collaboration.yml) or write to **h.hleli@tuta.io**.
 
 ---
 
 ## 💖 Support AlphaExaAI
 
-Building open-source AI requires significant resources. If you believe in our mission, consider supporting us:
-
-### 💰 Donations
-
 | Platform | Link |
 |----------|------|
 | **GitHub Sponsors** | [Sponsor @hleliofficiel](https://github.com/sponsors/hleliofficiel) |
-| **Buy Me a Coffee** | *Coming soon* |
-| **Bitcoin (BTC)** | `Coming soon` |
-| **Ethereum (ETH)** | `Coming soon` |
 
-### 🖥️ Resource Contributions
+### 🖥️ Resource contributions
 
-We especially welcome **compute resource donations**:
-- GPU/TPU cloud credits (AWS, GCP, Azure, Lambda Labs)
-- Access to HPC clusters for training
-- Storage and bandwidth for model distribution
-
-Every contribution, no matter how small, helps advance open-source AI. ❤️
+GPU cloud credits, HPC time and storage all help. They pay for one thing: reproducible evaluation.
 
 ---
 
-## 🏆 Special Thanks
-
-A heartfelt thank you to everyone who made ExaMind possible:
+## 🏆 Thanks
 
 | Contributor | Role |
 |-------------|------|
-| **[@hleliofficiel](https://github.com/hleliofficiel)** | Lead Researcher & Founder |
-| **[@hpc](https://github.com/)** | Resource Contributor & InfrastPartner Partner |
-| **[@HuggingFace](https://huggingface.co)** | Model hosting & open-source AI infrastructure |
-| **[@hleliofficiel](https://github.com/hleliofficiel)** | Data Contributor |
-**AlphaExaAI Community** | Testing, feedback, and support |
-| **Qwen Team** | Base model architecture |
-
-> *This project was built with love, late nights, and an obsession with pushing the boundaries of open-source AI.* ❤️
+| **[@hleliofficiel](https://github.com/hleliofficiel)** | Lead researcher and founder |
+| **Qwen Team** | Base model and architecture |
+| **[@HuggingFace](https://huggingface.co)** | Model hosting |
+| **AlphaExaAI community** | Testing, feedback, bug reports |
 
 ---
 
@@ -218,7 +196,7 @@ A heartfelt thank you to everyone who made ExaMind possible:
 
 | Resource | URL |
 |----------|-----|
-| 🤗 **Hugging Face Model** | [AlphaExaAI/ExaMind](https://huggingface.co/AlphaExaAI/ExaMind) |
+| 🤗 **Model** | [AlphaExaAI/ExaMind](https://huggingface.co/AlphaExaAI/ExaMind) |
 | 🤗 **Organization** | [huggingface.co/AlphaExaAI](https://huggingface.co/AlphaExaAI) |
 | 💻 **GitHub** | [github.com/hleliofficiel/AlphaExaAI](https://github.com/hleliofficiel/AlphaExaAI) |
 | 📧 **Email** | h.hleli@tuta.io |
@@ -227,25 +205,16 @@ A heartfelt thank you to everyone who made ExaMind possible:
 
 ## 📜 License
 
-**Apache License 2.0** — Free for commercial use, modification, and distribution.
+**Apache License 2.0** — free for commercial use, modification and distribution. The base model was released under the same license, so the terms carry over.
 
-- ✅ Commercial use
-- ✅ Modification & distribution
-- ✅ Patent grant
-- ✅ Private use
-
-See [LICENSE](LICENSE) for full text.
+See [LICENSE](LICENSE) for the full text.
 
 ---
 
 <p align="center">
 
-**Built with ❤️ by AlphaExaAI Team — 2026**
+**Built by the AlphaExaAI team — 2026**
 
-*Advancing open-source AI, one model at a time.*
-
-![Open Source](https://img.shields.io/badge/Open%20Source-Yes-brightgreen?style=for-the-badge&logo=opensourceinitiative)
-![License](https://img.shields.io/badge/License-Apache_2.0-yellow?style=for-the-badge&logo=apache)
-![Made With Love](https://img.shields.io/badge/Made_With-❤️-red?style=for-the-badge)
+*Show the number, or do not make the claim.*
 
 </p>
