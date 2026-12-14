@@ -61,7 +61,7 @@ python src/infer.py --adapter out/adapter --qlora --prompt "What is a 404?"
 
 ## 6. Keywords
 
-`code generation` · `code LLM` · `Qwen2.5-Coder` · `7B model` · `open weights` · `Apache-2.0` · `instruction tuning` · `LoRA` · `QLoRA` · `single-GPU inference` · `4-bit quantization` · `GGUF` · `agentic coding` · `small language model` · `efficient fine-tuning` · `reproducible evaluation` · `low-compute research` · `developer assistant` · `code completion` · `debugging` · `PyTorch` · `PEFT` · `Hugging Face`
+`code generation` · `code LLM` · `Qwen2.5-Coder` · `7B model` · `open weights` · `Apache-2.0` · `open source` · `open data` · `open science` · `instruction tuning` · `LoRA` · `QLoRA` · `single-GPU inference` · `4-bit quantization` · `GGUF` · `agentic coding` · `small language model` · `efficient fine-tuning` · `reproducible evaluation` · `low-compute research` · `developer assistant` · `code completion` · `debugging` · `PyTorch` · `PEFT` · `Hugging Face`
 
 ## 7. Funding: what the money buys
 
@@ -83,7 +83,7 @@ A funder gets: a name in `SPONSORS.md`, the run logs with their grant ID, and a 
 ```bibtex
 @misc{examind2025,
   title  = {ExaMind: an open 7.6B code model you can run and fine-tune on one GPU},
-  author = {AlphaExaAI, Principal Investigator: Mohammed Hleli},
+  author = {AlphaExaAI},
   year   = {2025},
   url    = {https://huggingface.co/AlphaExaAI/ExaMind}
 }
