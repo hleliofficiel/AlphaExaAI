@@ -142,4 +142,10 @@ Collaboration: [open an issue](https://github.com/hleliofficiel/AlphaExaAI/issue
 
 **License:** Apache-2.0 — commercial use, modification and distribution allowed.
 
-<p align="center"><em>Built for the GPU you already have.</em></p>
+<p align="center">
+
+<strong>Principal Investigator:</strong> Mohammed Hleli · <strong>Released:</strong> 2025
+
+<em>Made with love by AlphaExaAI ❤️</em>
+
+</p>
