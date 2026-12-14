@@ -16,7 +16,7 @@ ExaMind is a fine-tune of **Qwen2.5-Coder-7B-Instruct** (7.62B parameters) with 
 | License | Apache-2.0, commercial use allowed |
 | Context | 32K native; more needs RoPE scaling and a test |
 | Memory | ~16 GB at 4-bit, ~20 GB in bf16 on a 24 GB card |
-| Release | v1-beta |
+| Release | v1-beta, 2025 |
 | Dataset | [AlphaExaAI/ExaMind-Dataset](https://huggingface.co/datasets/AlphaExaAI/ExaMind-Dataset) — 569,193 rows, Apache-2.0 |
 
 ## 2. Why this model exists
@@ -81,12 +81,14 @@ A funder gets: a name in `SPONSORS.md`, the run logs with their grant ID, and a 
 ## 8. Citation
 
 ```bibtex
-@misc{examind2026,
+@misc{examind2025,
   title  = {ExaMind: an open 7.6B code model you can run and fine-tune on one GPU},
-  author = {AlphaExaAI},
-  year   = {2026},
+  author = {AlphaExaAI, Principal Investigator: Mohammed Hleli},
+  year   = {2025},
   url    = {https://huggingface.co/AlphaExaAI/ExaMind}
 }
 ```
 
 Contact: h.hleli@tuta.io · https://github.com/hleliofficiel/AlphaExaAI
+
+Made with love by AlphaExaAI · 2025
