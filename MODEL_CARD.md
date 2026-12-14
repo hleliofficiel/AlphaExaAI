@@ -17,6 +17,7 @@ ExaMind is a fine-tune of **Qwen2.5-Coder-7B-Instruct** (7.62B parameters) with 
 | Context | 32K native; more needs RoPE scaling and a test |
 | Memory | ~16 GB at 4-bit, ~20 GB in bf16 on a 24 GB card |
 | Release | v1-beta |
+| Dataset | [AlphaExaAI/ExaMind-Dataset](https://huggingface.co/datasets/AlphaExaAI/ExaMind-Dataset) — 569,193 rows, Apache-2.0 |
 
 ## 2. Why this model exists
 
@@ -50,6 +51,7 @@ python src/infer.py --adapter out/adapter --qlora --prompt "What is a 404?"
 | Item | State |
 |---|---|
 | Weights, 30.5 GB | **Shipped.** Hugging Face, byte count checked. |
+| Dataset, 569,193 rows | **Shipped.** Audit in `docs/DATASET_REVIEW.md`: 72.8% of rows repeat 40,632 templates. |
 | Training loop, loss 2.809 to 0.102 in 300 steps | **Tested.** `python src/train_tiny.py --steps 300` |
 | Test suite, 4 tests | **Green.** `pytest tests/test_pipeline.py` |
 | QLoRA fine-tune script | **Ready.** First full run on the T2 tier. |
