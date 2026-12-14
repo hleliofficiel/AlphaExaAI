@@ -1,0 +1,5 @@
+# CPU-only: enough to run src/train.py and the tests.
+# Install: pip install -r requirements-cpu.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.4.0
+pytest>=8.0.0
