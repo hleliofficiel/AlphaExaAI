@@ -17,10 +17,10 @@ We build in the open and we ship what we can prove. This is the state of every p
 | Piece | State |
 |---|---|
 | **ExaMind 7.6B weights** | **Shipped.** 30.5 GB on Hugging Face, Apache-2.0. One 24 GB GPU runs it. |
+| **ExaMind-Dataset** | **Shipped.** 569,193 rows, 424 MB, Apache-2.0, 35 languages. Measured audit: [docs/DATASET_REVIEW.md](docs/DATASET_REVIEW.md). |
 | **Training code** | **Running and tested.** A CPU trains the small model in 10 seconds. QLoRA tunes the 7B model on one GPU. |
 | **Test suite** | **Green.** Four tests, one of them checks that the loss actually drops. |
 | **Evaluation** (HumanEval, MBPP, GSM8K, ARC) | **Next release.** The harness is wired up and the run is costed at $25-40. |
-| **ExaMind-Dataset** (569K samples) | **In preparation.** Cleaning and licence review before publication. |
 | **Long context (128K)** | **Research.** Base is 32K. We publish the number after the retrieval test. |
 | **AlphaExaAI 250B** | **Design study.** A plan in `docs/`. Not a product. |
 
@@ -99,9 +99,10 @@ The evaluation run is the first item in the funding plan: 20 GPU-hours, $25-40. 
 ## 🌌 Roadmap
 
 - [x] ExaMind on Hugging Face
+- [x] ExaMind-Dataset published
 - [x] Working training and test code
+- [ ] Dataset clean-up: template collapse, language and CVSS filters
 - [ ] ExaMind-GGUF — CPU and small-GPU builds
-- [ ] ExaMind-Dataset — cleaned, licensed, datasheeted
 - [ ] Evaluation logs — every score with a command behind it
 - [ ] AlphaExaAI 250B — design study, needs a cluster
 
@@ -133,8 +134,8 @@ Collaboration: [open an issue](https://github.com/hleliofficiel/AlphaExaAI/issue
 | Resource | URL |
 |---|---|
 | Model | [AlphaExaAI/ExaMind](https://huggingface.co/AlphaExaAI/ExaMind) |
+| Dataset | [AlphaExaAI/ExaMind-Dataset](https://huggingface.co/datasets/AlphaExaAI/ExaMind-Dataset) |
 | Model card | [MODEL_CARD.md](MODEL_CARD.md) — description, keywords, funding |
-| Organization | [huggingface.co/AlphaExaAI](https://huggingface.co/AlphaExaAI) |
 | Email | h.hleli@tuta.io |
 
 ---
