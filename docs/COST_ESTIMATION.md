@@ -1,6 +1,6 @@
 # 💰 Commercial Cost Estimation
 
-*Estimates based on AWS/Azure pricing (H100 instances) as of Q1 2026.*
+*Estimates based on AWS/Azure pricing (H100 instances) as of Q1 2025.*
 
 ## 📉 Inference Cost Analysis (vs Closed Models)
 
@@ -28,3 +28,7 @@ For a company adapting AlphaExaAI to their specific codebase:
 *   **Total Cost:** ~$4,500.
 
 > **Business Value:** Owning the "Brain" of your autonomous workforce is infinitely more valuable than renting it.
+
+---
+
+*Released 2025 · Made with love by AlphaExaAI*
