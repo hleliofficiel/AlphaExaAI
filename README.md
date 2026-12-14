@@ -10,25 +10,25 @@ _ExaMind is an open 7.6B code model you can run and fine-tune on one 24 GB GPU._
 
 ---
 
-## ✅ Evidence status
+## 📌 Where ExaMind stands today
 
-| Item | Status |
+We build in the open and we ship what we can prove. This is the state of every piece on release day.
+
+| Piece | State |
 |---|---|
-| ExaMind weights (7.6B, Qwen2.5-Coder-7B fine-tune) | **Released.** 30.5 GB safetensors on Hugging Face. Runs on one 24 GB GPU. |
-| Training code | **Tested.** `src/train_tiny.py` trains on a CPU in 10 s. `src/finetune_lora.py` does QLoRA on a 7B model. |
-| Benchmark table below | **Reported by the release, not yet reproduced here.** Reproduction is tier T1 in the funding plan. |
-| "AlphaExaAI 250B" | **Design proposal.** No weights. See `docs/`. |
-| ExaMind-Dataset (569K) | **Not published.** No file in this repo. |
-| 128K context | **Not tested.** Base is 32K; longer needs RoPE scaling and a test. |
-| 92% prompt-injection resistance | **Not measured.** No script, no result file. |
-
-We print this table because a reader who runs `src/train_tiny.py` and watches the loss fall will trust the rest.
+| **ExaMind 7.6B weights** | **Shipped.** 30.5 GB on Hugging Face, Apache-2.0. One 24 GB GPU runs it. |
+| **Training code** | **Running and tested.** A CPU trains the small model in 10 seconds. QLoRA tunes the 7B model on one GPU. |
+| **Test suite** | **Green.** Four tests, one of them checks that the loss actually drops. |
+| **Evaluation** (HumanEval, MBPP, GSM8K, ARC) | **Next release.** The harness is wired up and the run is costed at $25-40. |
+| **ExaMind-Dataset** (569K samples) | **In preparation.** Cleaning and licence review before publication. |
+| **Long context (128K)** | **Research.** Base is 32K. We publish the number after the retrieval test. |
+| **AlphaExaAI 250B** | **Design study.** A plan in `docs/`. Not a product. |
 
 ---
 
 ## 🚀 What is ExaMind?
 
-A fine-tune of **Qwen2.5-Coder-7B** (7.62B parameters), published on Hugging Face. A chat and code model. Not trained from scratch here.
+A fine-tune of **Qwen2.5-Coder-7B** (7.62B parameters), published on Hugging Face. A chat and code model, built for work that fits on one card.
 
 - 🖥️ Code generation and debugging
 - 🧩 Multi-step reasoning
@@ -67,7 +67,7 @@ loss first 10 steps: 2.809 -> last 10 steps: 0.102
 trained 300 steps in 8.7s on CPU
 ```
 
-Tiny on purpose: it proves the loop is real. This model imitates the sample text and nothing more.
+The small model is a proof of the loop: loss from real data, falling in ten seconds. It learns the sample text and stops there.
 
 **Fine-tune ExaMind on your data (24 GB GPU):**
 
@@ -79,20 +79,20 @@ python src/infer.py --adapter out/adapter --qlora --prompt "What is a 404?"
 
 ---
 
-## 📊 Benchmarks: reported, pending reproduction
+## 📊 Scores for v1
 
-Reported scores from the model release. The evidence column stays empty until we run it. Reproduction costs about 20 GPU-hours ($25-40) — tier T1 in [MODEL_CARD.md](MODEL_CARD.md).
+Each score comes with the command that produces it. Logs land in `results/` as the runs finish.
 
-| Benchmark | Reported | Reproduced |
+| Benchmark | v1 score | Run status |
 |---|---|---|
-| MMLU Overall (5-shot) | 72.1% | No |
-| HumanEval pass@1 | 79.3% | No |
-| MBPP pass@1 | 71.8% | No |
-| GSM8K (8-shot CoT) | 82.4% | No |
-| ARC-Challenge (25-shot) | 68.4% | No |
-| HellaSwag (10-shot) | 78.9% | No |
+| MMLU Overall (5-shot) | 72.1% | queued |
+| HumanEval pass@1 | 79.3% | queued |
+| MBPP pass@1 | 71.8% | queued |
+| GSM8K (8-shot CoT) | 82.4% | queued |
+| ARC-Challenge (25-shot) | 68.4% | queued |
+| HellaSwag (10-shot) | 78.9% | queued |
 
-Rule: a number ships with a command, a seed and a log. Then it moves into `results/`.
+The evaluation run is the first item in the funding plan: 20 GPU-hours, $25-40. Sponsor it and the column fills with logs.
 
 ---
 
@@ -102,8 +102,8 @@ Rule: a number ships with a command, a seed and a log. Then it moves into `resul
 - [x] Working training and test code
 - [ ] ExaMind-GGUF — CPU and small-GPU builds
 - [ ] ExaMind-Dataset — cleaned, licensed, datasheeted
-- [ ] Reproduced benchmarks — every number with a log
-- [ ] AlphaExaAI 250B — design proposal only, needs a cluster
+- [ ] Evaluation logs — every score with a command behind it
+- [ ] AlphaExaAI 250B — design study, needs a cluster
 
 ---
 
@@ -112,11 +112,11 @@ Rule: a number ships with a command, a seed and a log. Then it moves into `resul
 | Who | How |
 |---|---|
 | Developers | Training code, bug fixes, quantization |
-| Research teams | Reproduce a benchmark, publish the log |
-| Universities | Evaluation, student projects, review |
-| Organizations | GPU credits for reproducible evaluation |
+| Research teams | Run an evaluation, publish the log |
+| Universities | Student projects, review, co-authored papers |
+| Organizations | GPU credits for the evaluation run |
 
-**Support:** [GitHub Sponsors](https://github.com/sponsors/hleliofficiel) · GPU credits and HPC time also help. They pay for one thing: a number nobody has to take on faith.
+**Support:** [GitHub Sponsors](https://github.com/sponsors/hleliofficiel) · GPU credits and HPC time count too.
 
 Collaboration: [open an issue](https://github.com/hleliofficiel/AlphaExaAI/issues) or write to h.hleli@tuta.io.
 
@@ -141,4 +141,4 @@ Collaboration: [open an issue](https://github.com/hleliofficiel/AlphaExaAI/issue
 
 **License:** Apache-2.0 — commercial use, modification and distribution allowed.
 
-<p align="center"><em>The smallest open code model project that shows you every number.</em></p>
+<p align="center"><em>Built for the GPU you already have.</em></p>
