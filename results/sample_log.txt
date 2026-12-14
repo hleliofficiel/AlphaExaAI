@@ -1,6 +1,28 @@
-[Epoch 1] Training... Loss=0.8421
-[Epoch 2] Training... Loss=0.5342
-[Epoch 3] Training... Loss=0.3348
-[Epoch 4] Training... Loss=0.2441
-[Epoch 5] Training... Loss=0.1785
-Training finished. Checkpoints saved!
+Real training log - produced by src/train_tiny.py, not simulated.
+
+Command:
+  python src/train_tiny.py --steps 300
+
+Machine:
+  Ubuntu 24.04, x86_64, 2 CPU cores, 4 GB RAM, no GPU
+
+Output:
+corpus chars=431 vocab=34 params=235,042
+step    1 loss 3.6460
+step   50 loss 1.5683
+step  100 loss 0.5935
+step  150 loss 0.1813
+step  200 loss 0.1712
+step  250 loss 0.0856
+step  300 loss 0.1104
+loss first 10 steps: 2.809 -> last 10 steps: 0.102
+trained 300 steps in 8.7s on CPU
+--- generated sample ---
+AlphaAIf a is an open source project. It trains small language models. A model learns from text. The model reads a token
+saved checkpoint and metrics to out/tiny
+
+Note: the model has 235k parameters and learns to imitate a 431-character sample text.
+It proves the training loop works. It is not a language model you should release.
+
+The previous version of this file was the output of a script that printed
+random.uniform(0.1, 1.0) as "loss". That script has been replaced.
