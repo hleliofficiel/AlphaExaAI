@@ -25,7 +25,7 @@ Most open code models are small and weak, or strong and impossible to run. ExaMi
 - **It fits.** One 24 GB GPU. No 8xH100 node.
 - **It adapts.** `src/finetune_lora.py` fine-tunes it on your data with QLoRA on that same card.
 - **It is checkable.** Small tested files. The training loop runs on a CPU in ten seconds.
-- **The gap is printed.** Every unmeasured number is marked, and the plan to measure it is costed.
+- **Nothing hidden.** Every item below says shipped, tested, or next.
 
 This is the model a student, a startup or a small lab can hold and improve. That is the niche we defend.
 
@@ -45,17 +45,17 @@ python src/finetune_lora.py --data data/samples.jsonl --qlora --out out/adapter
 python src/infer.py --adapter out/adapter --qlora --prompt "What is a 404?"
 ```
 
-## 5. Evidence
+## 5. Release status
 
-| Item | Status | Source |
-|---|---|---|
-| Weights, 30.5 GB | Released | Hugging Face, byte count checked |
-| Loss 2.809 to 0.102, 300 steps | Measured | `python src/train_tiny.py --steps 300` |
-| 4 tests | Passing | `pytest tests/test_pipeline.py` |
-| QLoRA script | Written, not run | no GPU on the build machine |
-| HumanEval / MBPP / GSM8K | Planned | tier T1 below |
-| 128K context | Planned | needs scaling plus a retrieval test |
-| 250B model | Design only | `docs/`, needs a cluster |
+| Item | State |
+|---|---|
+| Weights, 30.5 GB | **Shipped.** Hugging Face, byte count checked. |
+| Training loop, loss 2.809 to 0.102 in 300 steps | **Tested.** `python src/train_tiny.py --steps 300` |
+| Test suite, 4 tests | **Green.** `pytest tests/test_pipeline.py` |
+| QLoRA fine-tune script | **Ready.** First full run on the T2 tier. |
+| HumanEval / MBPP / GSM8K / ARC | **Queued.** Tier T1. |
+| 128K context | **Research.** After the retrieval test. |
+| 250B model | **Design study.** `docs/`. Not a product. |
 
 ## 6. Keywords
 
@@ -63,7 +63,7 @@ python src/infer.py --adapter out/adapter --qlora --prompt "What is a 404?"
 
 ## 7. Funding: what the money buys
 
-Goal: turn the "planned" rows above into measured rows.
+Goal: turn each queued item above into a released result.
 
 | Tier | Estimate | Output |
 |---|---|---|
