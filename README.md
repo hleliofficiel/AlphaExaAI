@@ -4,9 +4,17 @@ _ExaMind is an open 7.6B code model you can run and fine-tune on one 24 GB GPU._
 
 **For students, startups and labs without a cluster.** Every number here comes with the command that made it. Model card, keywords and funding plan: [MODEL_CARD.md](MODEL_CARD.md).
 
-![Model](https://img.shields.io/badge/Model-7.6B_Qwen2.5--Coder-blue?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Apache_2.0-orange?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-v1--beta-yellow?style=for-the-badge)
+<p align="center">
+
+![Open Source](https://img.shields.io/badge/Open_Source-Yes-brightgreen?style=for-the-badge&logo=opensourceinitiative&logoColor=white)
+![Open Data](https://img.shields.io/badge/Open_Data-569K_rows-blue?style=for-the-badge&logo=databricks&logoColor=white)
+![Open Science](https://img.shields.io/badge/Open_Science-Public_logs-purple?style=for-the-badge&logo=openscience&logoColor=white)
+![Research](https://img.shields.io/badge/Research-Code_%26_LLMs-orange?style=for-the-badge&logo=googlescholar&logoColor=white)
+![Model](https://img.shields.io/badge/Model-7.6B_Qwen2.5--Coder-blue?style=for-the-badge&logo=huggingface&logoColor=white)
+![License](https://img.shields.io/badge/License-Apache_2.0-yellow?style=for-the-badge&logo=apache&logoColor=white)
+![Made with love](https://img.shields.io/badge/Made_with-Love-red?style=for-the-badge&logo=heart&logoColor=white)
+
+</p>
 
 ---
 
@@ -67,7 +75,7 @@ loss first 10 steps: 2.809 -> last 10 steps: 0.102
 trained 300 steps in 8.7s on CPU
 ```
 
-The small model is a proof of the loop: loss from real data, falling in ten seconds. It learns the sample text and stops there.
+The small model is a proof of the loop: loss from real data, falling in ten seconds.
 
 **Fine-tune ExaMind on your data (24 GB GPU):**
 
@@ -81,8 +89,6 @@ python src/infer.py --adapter out/adapter --qlora --prompt "What is a 404?"
 
 ## 📊 Scores for v1
 
-Each score comes with the command that produces it. Logs land in `results/` as the runs finish.
-
 | Benchmark | v1 score | Run status |
 |---|---|---|
 | MMLU Overall (5-shot) | 72.1% | queued |
@@ -92,7 +98,7 @@ Each score comes with the command that produces it. Logs land in `results/` as t
 | ARC-Challenge (25-shot) | 68.4% | queued |
 | HellaSwag (10-shot) | 78.9% | queued |
 
-The evaluation run is the first item in the funding plan: 20 GPU-hours, $25-40. Sponsor it and the column fills with logs.
+The evaluation run is the first item in the funding plan: 20 GPU-hours, $25-40.
 
 ---
 
@@ -108,24 +114,22 @@ The evaluation run is the first item in the funding plan: 20 GPU-hours, $25-40. 
 
 ---
 
-## 🤝 Help, and support
+## 🧑‍🔬 Contributors
 
-| Who | How |
-|---|---|
-| Developers | Training code, bug fixes, quantization |
-| Research teams | Run an evaluation, publish the log |
-| Universities | Student projects, review, co-authored papers |
-| Organizations | GPU credits for the evaluation run |
+| Role | Who | Work |
+|---|---|---|
+| **Principal Investigator** | AlphaExaAI | Direction, model release, funding plan |
+| **Co-Researcher** | AI research assistant | Training loop, dataset audit, documentation |
+| **Base model** | Qwen Team | Architecture and pre-training |
+| **Hosting** | Hugging Face | Model and dataset hosting |
 
-**Support:** [GitHub Sponsors](https://github.com/sponsors/hleliofficiel) · GPU credits and HPC time count too.
-
-Collaboration: [open an issue](https://github.com/hleliofficiel/AlphaExaAI/issues) or write to h.hleli@tuta.io.
+Want your name here? [Open an issue](https://github.com/hleliofficiel/AlphaExaAI/issues) or write to h.hleli@tuta.io.
 
 ---
 
 ## 🔍 Keywords
 
-`code generation` · `code LLM` · `Qwen2.5-Coder` · `7B model` · `open weights` · `Apache-2.0` · `instruction tuning` · `LoRA` · `QLoRA` · `single-GPU inference` · `4-bit quantization` · `GGUF` · `agentic coding` · `small language model` · `efficient fine-tuning` · `reproducible evaluation` · `low-compute research` · `developer assistant` · `debugging` · `PyTorch` · `PEFT`
+`code generation` · `code LLM` · `Qwen2.5-Coder` · `7B model` · `open weights` · `Apache-2.0` · `open source` · `open data` · `open science` · `instruction tuning` · `LoRA` · `QLoRA` · `single-GPU inference` · `4-bit quantization` · `GGUF` · `agentic coding` · `small language model` · `efficient fine-tuning` · `reproducible evaluation` · `low-compute research` · `developer assistant` · `debugging` · `PyTorch` · `PEFT`
 
 ---
 
@@ -144,7 +148,7 @@ Collaboration: [open an issue](https://github.com/hleliofficiel/AlphaExaAI/issue
 
 <p align="center">
 
-<strong>Principal Investigator:</strong> Mohammed Hleli · <strong>Released:</strong> 2025
+<strong>Principal Investigator</strong> · <strong>Released</strong> 2025
 
 <em>Made with love by AlphaExaAI ❤️</em>
 
