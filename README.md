@@ -11,7 +11,7 @@ _ExaMind is an open 7.6B code model you can run and fine-tune on one 24 GB GPU._
 ![Open Science](https://img.shields.io/badge/Open_Science-Public_logs-purple?style=for-the-badge&logo=openscience&logoColor=white)
 ![Research](https://img.shields.io/badge/Research-Code_%26_LLMs-orange?style=for-the-badge&logo=googlescholar&logoColor=white)
 ![Model](https://img.shields.io/badge/Model-7.6B_Qwen2.5--Coder-blue?style=for-the-badge&logo=huggingface&logoColor=white)
-![License](https://img.shields.io/badge/License-Apache_2.0-yellow?style=for-the-badge&logo=apache&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=apache&logoColor=white)
 ![Made with love](https://img.shields.io/badge/Made_with-Love-red?style=for-the-badge&logo=heart&logoColor=white)
 
 </p>
@@ -102,7 +102,7 @@ The evaluation run is the first item in the funding plan: 20 GPU-hours, $25-40.
 
 ---
 
-## 🌌 Roadmap
+##  Roadmap
 
 - [x] ExaMind on Hugging Face
 - [x] ExaMind-Dataset published
@@ -126,10 +126,6 @@ The evaluation run is the first item in the funding plan: 20 GPU-hours, $25-40.
 Want your name here? [Open an issue](https://github.com/hleliofficiel/AlphaExaAI/issues) or write to h.hleli@tuta.io.
 
 ---
-
-## 🔍 Keywords
-
-`code generation` · `code LLM` · `Qwen2.5-Coder` · `7B model` · `open weights` · `Apache-2.0` · `open source` · `open data` · `open science` · `instruction tuning` · `LoRA` · `QLoRA` · `single-GPU inference` · `4-bit quantization` · `GGUF` · `agentic coding` · `small language model` · `efficient fine-tuning` · `reproducible evaluation` · `low-compute research` · `developer assistant` · `debugging` · `PyTorch` · `PEFT`
 
 ---
 
